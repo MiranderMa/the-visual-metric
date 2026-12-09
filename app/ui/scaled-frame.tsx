@@ -12,6 +12,7 @@ export default function ScaledFrame({
   title,
   baseWidth = 1440,
   baseHeight = 1260,
+  frameWidth,
   interactive = true,
   lazy = false,
 }: {
@@ -19,6 +20,8 @@ export default function ScaledFrame({
   title: string;
   baseWidth?: number;
   baseHeight?: number;
+  /** Render the page wider than what is shown, cropping the right side. */
+  frameWidth?: number;
   interactive?: boolean;
   lazy?: boolean;
 }) {
@@ -51,7 +54,7 @@ export default function ScaledFrame({
           interactive ? "" : "pointer-events-none"
         }`}
         style={{
-          width: baseWidth,
+          width: frameWidth ?? baseWidth,
           height: baseHeight,
           transform: `scale(${scale})`,
           visibility: scale ? "visible" : "hidden",

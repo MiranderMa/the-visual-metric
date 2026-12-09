@@ -106,6 +106,9 @@ const dashboardCards = [
     category: "Operational Analytics",
     date: "Oct 2026",
     url: LATEST_DASHBOARD,
+    // This report has a grey margin down its right side; show only the
+    // left 1128px of it so the report fills the card
+    previewCropWidth: 1128,
   },
   {
     id: "regional-sales",
@@ -341,11 +344,17 @@ export default function Home() {
                       lazy
                     />
                   ) : (
-                    <iframe
+                    // Power BI: show the report at laptop size, then shrink it
+                    // to fill the card. The extra 56px is Power BI's grey
+                    // bottom bar, which the card crops off.
+                    <ScaledFrame
                       src={project.url}
                       title={project.title}
-                      className="pointer-events-none absolute inset-0 h-full w-full border-0 bg-white"
-                      tabIndex={-1}
+                      baseWidth={project.previewCropWidth ?? 1280}
+                      baseHeight={776}
+                      frameWidth={1280}
+                      interactive={false}
+                      lazy
                     />
                   )}
 
