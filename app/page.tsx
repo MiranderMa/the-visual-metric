@@ -98,6 +98,16 @@ const dashboardCards = [
     scaledPreview: true,
   },
   {
+    id: "regional-sales",
+    title: "Regional Sales Dashboard",
+    description:
+      "A Power BI sales report comparing this year with last, broken down by region, state, product category, units sold and average order value.",
+    type: "Full Dashboard",
+    category: "Sales Analytics",
+    date: "Dec 2026",
+    url: REGIONAL_SALES_DASHBOARD,
+  },
+  {
     id: "latest-dashboard",
     title: "Operational Insights Dashboard",
     description:
@@ -109,16 +119,6 @@ const dashboardCards = [
     // This report has a grey margin down its right side; show only the
     // left 1128px of it so the report fills the card
     previewCropWidth: 1128,
-  },
-  {
-    id: "regional-sales",
-    title: "Regional Sales Dashboard",
-    description:
-      "A Power BI sales report comparing this year with last, broken down by region, state, product category, units sold and average order value.",
-    type: "Full Dashboard",
-    category: "Sales Analytics",
-    date: "Dec 2026",
-    url: REGIONAL_SALES_DASHBOARD,
   },
   {
     id: "exc",
@@ -175,7 +175,7 @@ const dashboardCards = [
 export default function Home() {
   // Every dashboard except the featured one, shown in the grid
   const moreDashboards = dashboardCards.filter(
-    (project) => project.id !== "estately"
+    (project) => project.id !== "regional-sales"
   );
 
   return (
@@ -270,18 +270,19 @@ export default function Home() {
                 </p>
 
                 <h3 className="mt-2 text-xl font-medium tracking-[-0.02em]">
-                  Estately Property Dashboard
+                  Regional Sales Dashboard
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-[#707078]">
-                  A custom-built interactive dashboard tracking a year of
-                  property sales: prices, pipeline, buyer mix and top agents.
+                  A Power BI sales report comparing this year with last,
+                  broken down by region, state, product category, units sold
+                  and average order value.
                 </p>
 
                 <p className="mt-3 text-xs leading-5 text-[#8A8A90]">
-                  Filter by property type, period, region, bedrooms, buyer
-                  type and agency, or click a month, buyer group or agent to
-                  drill in. Built with HTML and Apache ECharts.
+                  Switch between the Sales Overview and Order Details pages,
+                  and filter by year and customer segment. Built with Power
+                  BI.
                 </p>
               </div>
 
@@ -293,17 +294,17 @@ export default function Home() {
 
                 <div className="flex items-center gap-2">
                   <TagIcon />
-                  <span>Real Estate Analytics</span>
+                  <span>Sales Analytics</span>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <CalendarIcon />
-                  <span>Nov 2026</span>
+                  <span>Dec 2026</span>
                 </div>
               </div>
 
               <a
-                href={ESTATELY_DASHBOARD}
+                href={REGIONAL_SALES_DASHBOARD}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex w-fit items-center gap-3 bg-[#111111] px-5 py-3 text-[11px] font-semibold tracking-[0.14em] text-white transition hover:bg-[#404040]"
@@ -321,19 +322,15 @@ export default function Home() {
               </a>
             </div>
 
-            {/* The top of the dashboard (filters, tiles and main charts),
-                shrunk to fit, with its lavender border cropped off. Kept
-                short so the other dashboards show on the first screen. */}
+            {/* The live report at laptop size, shrunk to fit. The extra 56px
+                is Power BI's grey bottom bar, which the box crops off. */}
             <div className="min-w-0 lg:w-[62%] lg:shrink-0">
               <ScaledFrame
-                src={ESTATELY_DASHBOARD}
-                title="Estately Property Dashboard"
-                baseWidth={1360}
-                baseHeight={852}
-                frameWidth={1440}
-                frameHeight={1260}
-                offsetX={40}
-                offsetY={24}
+                src={REGIONAL_SALES_DASHBOARD}
+                title="Regional Sales Dashboard"
+                baseWidth={1280}
+                baseHeight={720}
+                frameHeight={776}
               />
             </div>
           </article>
@@ -345,7 +342,7 @@ export default function Home() {
             id="all-projects"
             className="grid scroll-mt-20 gap-5 md:grid-cols-2 xl:grid-cols-3"
           >
-            {/* Estately is already featured above, so skip it here */}
+            {/* Regional Sales is already featured above, so skip it here */}
             {moreDashboards.map((project) => (
               <article
                 key={project.id}
@@ -354,11 +351,17 @@ export default function Home() {
                 <div className="relative aspect-[16/9] overflow-hidden bg-white">
                   {project.scaledPreview ? (
                     // Render at desktop size, then shrink, so the preview
-                    // shows the full dashboard layout instead of the phone one.
+                    // shows the full dashboard layout instead of the phone
+                    // one, with Estately's lavender border cropped off.
                     <ScaledFrame
                       src={project.url}
                       title={project.title}
-                      baseHeight={810}
+                      baseWidth={1360}
+                      baseHeight={765}
+                      frameWidth={1440}
+                      frameHeight={1260}
+                      offsetX={40}
+                      offsetY={24}
                       interactive={false}
                       lazy
                     />
