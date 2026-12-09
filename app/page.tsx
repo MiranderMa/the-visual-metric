@@ -173,13 +173,18 @@ const dashboardCards = [
 ];
 
 export default function Home() {
+  // Every dashboard except the featured one, shown in the grid
+  const moreDashboards = dashboardCards.filter(
+    (project) => project.id !== "estately"
+  );
+
   return (
     <main id="home" className="min-h-screen bg-white text-[#1A1A1A]">
       {/* =====================================================
           HEADER
       ===================================================== */}
       <header className="sticky top-0 z-50 bg-[#111111] text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3">
           <div className="flex items-center gap-4">
             <div className="flex items-end gap-[3px]">
               <span className="h-4 w-[5px] bg-[#525252]" />
@@ -231,7 +236,7 @@ export default function Home() {
         id="dashboards"
         className="bg-[#FAFAFA] px-6 py-6 md:py-8"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1400px]">
           {/* SECTION HEADER */}
           <div className="mb-4 flex items-end justify-between">
             <div>
@@ -257,8 +262,8 @@ export default function Home() {
               LATEST / FEATURED DASHBOARD
           ================================================= */}
           <article className="mb-5 flex flex-col overflow-hidden border border-[#E5E5E5] bg-white lg:flex-row">
-            {/* Details: a narrow column beside the dashboard */}
-            <div className="flex flex-col gap-4 border-b border-[#EEEEEE] p-5 lg:w-[280px] lg:shrink-0 lg:border-b-0 lg:border-r">
+            {/* Details: a column beside the dashboard */}
+            <div className="flex flex-col gap-4 border-b border-[#EEEEEE] p-5 lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r">
               <div>
                 <p className="text-[10px] font-semibold tracking-[0.28em] text-[#111111]">
                   LATEST DASHBOARD
@@ -301,18 +306,34 @@ export default function Home() {
                 href={ESTATELY_DASHBOARD}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-auto inline-flex w-fit items-center gap-3 bg-[#111111] px-5 py-3 text-[11px] font-semibold tracking-[0.14em] text-white transition hover:bg-[#404040]"
+                className="inline-flex w-fit items-center gap-3 bg-[#111111] px-5 py-3 text-[11px] font-semibold tracking-[0.14em] text-white transition hover:bg-[#404040]"
               >
                 OPEN FULL SCREEN
                 <ExternalLinkIcon />
               </a>
+
+              <a
+                href="#all-projects"
+                className="mt-2 inline-flex items-center gap-2 border-t border-[#EEEEEE] pt-4 text-xs text-[#525252] transition hover:text-[#111111]"
+              >
+                <span className="animate-bounce text-sm leading-none">↓</span>
+                Scroll down for {moreDashboards.length} more dashboards
+              </a>
             </div>
 
-            {/* The whole desktop dashboard, shrunk to fit the box */}
-            <div className="min-w-0 flex-1">
+            {/* The top of the dashboard (filters, tiles and main charts),
+                shrunk to fit, with its lavender border cropped off. Kept
+                short so the other dashboards show on the first screen. */}
+            <div className="min-w-0 lg:w-[62%] lg:shrink-0">
               <ScaledFrame
                 src={ESTATELY_DASHBOARD}
                 title="Estately Property Dashboard"
+                baseWidth={1360}
+                baseHeight={852}
+                frameWidth={1440}
+                frameHeight={1260}
+                offsetX={40}
+                offsetY={24}
               />
             </div>
           </article>
@@ -322,12 +343,10 @@ export default function Home() {
           ================================================= */}
           <div
             id="all-projects"
-            className="grid gap-5 md:grid-cols-2"
+            className="grid scroll-mt-20 gap-5 md:grid-cols-2 xl:grid-cols-3"
           >
             {/* Estately is already featured above, so skip it here */}
-            {dashboardCards
-              .filter((project) => project.id !== "estately")
-              .map((project) => (
+            {moreDashboards.map((project) => (
               <article
                 key={project.id}
                 className="group overflow-hidden border border-[#E5E5E5] bg-white p-3 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -418,7 +437,7 @@ export default function Home() {
         id="visuals"
         className="border-y border-[#EEEEEE] bg-white px-6 py-10"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[1400px]">
           <p className="text-xs tracking-[0.35em] text-[#6F6F6F]">
             CUSTOM VISUALS
           </p>
@@ -493,7 +512,7 @@ export default function Home() {
         id="contact"
         className="bg-[#111111] px-6 py-9 text-white"
       >
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             <div className="flex items-end gap-[3px]">
               <span className="h-4 w-[5px] bg-[#525252]" />

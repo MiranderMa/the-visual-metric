@@ -13,6 +13,9 @@ export default function ScaledFrame({
   baseWidth = 1440,
   baseHeight = 1260,
   frameWidth,
+  frameHeight,
+  offsetX = 0,
+  offsetY = 0,
   interactive = true,
   lazy = false,
 }: {
@@ -22,6 +25,11 @@ export default function ScaledFrame({
   baseHeight?: number;
   /** Render the page wider than what is shown, cropping the right side. */
   frameWidth?: number;
+  /** Render the page taller than what is shown, cropping the bottom. */
+  frameHeight?: number;
+  /** Crop this many pixels off the page's left and top edges. */
+  offsetX?: number;
+  offsetY?: number;
   interactive?: boolean;
   lazy?: boolean;
 }) {
@@ -55,8 +63,8 @@ export default function ScaledFrame({
         }`}
         style={{
           width: frameWidth ?? baseWidth,
-          height: baseHeight,
-          transform: `scale(${scale})`,
+          height: frameHeight ?? baseHeight,
+          transform: `scale(${scale}) translate(${-offsetX}px, ${-offsetY}px)`,
           visibility: scale ? "visible" : "hidden",
         }}
       />
