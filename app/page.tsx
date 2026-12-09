@@ -74,6 +74,9 @@ const VISUAL_INSIGHTS_DASHBOARD =
 const NEW_DASHBOARD =
   "https://app.fabric.microsoft.com/view?r=eyJrIjoiN2JkMjNmMmMtMDFhNC00Yzc2LTliOGItMWZjOGFhOTNiMzdkIiwidCI6ImM1ZjU2YjY5LTFkZWMtNGNiNS05YzAxLWY4NzUyZWUxN2RkNyJ9";
 
+const REGIONAL_SALES_DASHBOARD =
+  "https://app.powerbi.com/view?r=eyJrIjoiMGFjZjhlMTktMDc0Ny00NWYyLWIzMzQtM2JlZjBhN2VmODEyIiwidCI6ImM1ZjU2YjY5LTFkZWMtNGNiNS05YzAxLWY4NzUyZWUxN2RkNyJ9";
+
 const LATEST_DASHBOARD =
   "https://app.powerbi.com/view?r=eyJrIjoiZDAyZDZmNTgtYjBmOS00MWFlLTk1YjUtNDI4ZGFjNjI1N2NmIiwidCI6ImM1ZjU2YjY5LTFkZWMtNGNiNS05YzAxLWY4NzUyZWUxN2RkNyJ9";
 
@@ -103,6 +106,16 @@ const dashboardCards = [
     category: "Operational Analytics",
     date: "Oct 2026",
     url: LATEST_DASHBOARD,
+  },
+  {
+    id: "regional-sales",
+    title: "Regional Sales Dashboard",
+    description:
+      "A Power BI sales report comparing this year with last, broken down by region, state, product category, units sold and average order value.",
+    type: "Full Dashboard",
+    category: "Sales Analytics",
+    date: "Dec 2026",
+    url: REGIONAL_SALES_DASHBOARD,
   },
   {
     id: "exc",
